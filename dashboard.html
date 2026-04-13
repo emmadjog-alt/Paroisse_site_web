@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paroisse SMRPA - Tableau de Bord</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="initDashboard()">
+    <header>
+        <img src="logo.jpg" alt="Logo Paroisse SMRPA" class="logo">
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#" onclick="loadMassPrograms()">Messes</a></li>
+            <li><a href="#" onclick="loadNotices()">Avis</a></li>
+            <li><a href="#" onclick="loadReadings()">Lectures</a></li>
+            <li><a href="#" onclick="loadPrayers()">Prières</a></li>
+            <li><a href="#" onclick="loadDonations()">Dons</a></li>
+            <li><a href="#" onclick="logout()">Déconnexion</a></li>
+        </ul>
+    </nav>
+    <div class="content">
+        <h1>Bienvenue, <span id="user-greeting"></span></h1>
+        <div class="dashboard-meta">
+            <span id="current-date"></span>
+            <span id="current-time"></span>
+        </div>
+        <div id="content">
+            <p>Sélectionnez une section dans le menu.</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        function initDashboard() {
+            const user = checkLogin();
+            document.getElementById('user-greeting').textContent = user.username;
+            updateClock();
+            setInterval(updateClock, 1000);
+        }
+    </script>
+</body>
+</html>
